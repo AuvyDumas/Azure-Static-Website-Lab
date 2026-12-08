@@ -68,7 +68,7 @@ I saved the following code as `index.html`:
 <body>
     <h1>Hello from the Cloud!</h1>
     <p>This site is hosted on Azure Blob Storage.</p>
-    <p>Deployed by: Your Name</p>
+    <p>Deployed by: Auvy</p>
 </body>
 </html>
 ```
