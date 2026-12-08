@@ -1,4 +1,4 @@
-Hosting a Static Website on Azure Blob Storage
+# Hosting a Static Website on Azure Blob Storage
 
 ## Overview
 
@@ -13,25 +13,7 @@ In this lab, I deployed a public website using the static website feature of Azu
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    user(["User's browser"])
-    author(["Azure Portal"])
-
-    subgraph sub["Azure subscription"]
-        subgraph rg["Resource group: rg-lab01-auvy (East US)"]
-            subgraph st["Storage account: stlab01auvy (Standard, LRS)"]
-                endpoint["Static website endpoint<br/>*.web.core.windows.net"]
-                web[("$web container<br/>index.html, 404.html")]
-            end
-        end
-    end
-
-    user -- "1. HTTPS request" --> endpoint
-    endpoint -- "2. Reads file" --> web
-    endpoint -- "3. Returns page" --> user
-    author -. "Uploads files" .-> web
-```
+![Architecture diagram of the static website on Azure Blob Storage](architecture.png)
 
 | Component | Purpose |
 |---|---|
