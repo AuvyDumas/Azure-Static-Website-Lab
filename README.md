@@ -1,4 +1,4 @@
-# Lab 01: Hosting a Static Website on Azure Blob Storage
+Hosting a Static Website on Azure Blob Storage
 
 ## Overview
 
@@ -52,7 +52,7 @@ flowchart LR
 
 ### 1. Created the resource group
 
-I signed in to the [Azure Portal](https://portal.azure.com) and created a resource group named `rg-lab01-auvy` in the **(US) East US** region.
+I signed in to the Azure Portal and created a resource group named `rg-lab01-auvy` in the **(US) East US** region.
 
 ### 2. Created the storage account
 
