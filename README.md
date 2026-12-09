@@ -50,6 +50,8 @@ I created a storage account with these settings:
 
 Under **Data management > Static website**, I enabled static website hosting, set the index document name to `index.html`, and set the error document path to `404.html`. After saving, Azure provided the **Primary endpoint** URL for the website.
 
+![Static website setting enabled on stlab01auvy](Screenshot%202026-12-08%20192816.png)
+
 ### 4. Created the website file
 
 I saved the following code as `index.html`:
@@ -77,9 +79,13 @@ I saved the following code as `index.html`:
 
 Under **Data storage > Containers**, I opened the `$web` container, which Azure created when I enabled the website, and uploaded `index.html`.
 
+![The $web container holding index.html](Screenshot%202026-12-08%20192903.png)
+
 ## Validation
 
 I opened the primary endpoint URL in a browser, and the "Hello from the Cloud!" page appeared.
+
+![Live website showing Hello from the Cloud](Screenshot%202026-12-08%20193055.png)
 
 ## Common Issues
 
