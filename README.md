@@ -94,3 +94,45 @@ I opened the primary endpoint URL in a browser, and the "Hello from the Cloud!" 
 | "The requested content does not exist" | The file must be named exactly `index.html` (names are case-sensitive) and be in the `$web` container |
 | Storage account name is already taken | Adding numbers to the end makes it unique, for example `stlab01yourname98` |
 | Browser downloads the page instead of showing it | The file's content type must be `text/html` |
+
+## Clean Up
+ 
+Delete the lab resources when you're finished so they don't keep generating charges. Everything is in one resource group, so you only need to delete that group.
+ 
+1. In the Azure Portal, search for **Resource groups**.
+2. Select `rg-lab01-auvy` and confirm it holds only lab resources.
+3. Select **Delete resource group**.
+4. Type `rg-lab01-auvy` to confirm, then select **Delete**.
+5. When the deletion notification appears, refresh the list and confirm the group is gone.
+ 
+Or use the Azure CLI:
+ 
+```bash
+az group delete --name rg-lab01-auvy
+az group exists --name rg-lab01-auvy   # returns false once deleted
+```
+ 
+## Lessons Learned
+ 
+- **A simple website doesn't need a server.** Azure Storage served the page without a virtual machine to patch or maintain.
+- **Static hosting has limits.** It suits HTML, CSS, JavaScript and images, but it can't run server-side code.
+- **Names and locations matter.** The index file must match the configured name, including case, and be in the `$web` container.
+- **Anything in `$web` is public.** The website endpoint allows anonymous read access, so no sensitive files belong there.
+- **Setting an error page path doesn't create the page.** I configured `404.html` but uploaded only `index.html`.
+ 
+## Possible Improvements
+ 
+These are next steps I'm aware of but didn't complete in this lab.
+ 
+### 1. Add a custom error page
+ 
+Create a `404.html` file and upload it to `$web`, so visitors who follow a broken link see a friendly message.
+ 
+### 2. Add a custom domain with Azure Front Door
+ 
+Put Azure Front Door in front of the site to serve it from your own domain over HTTPS, with caching closer to visitors. It adds cost.
+ 
+### 3. Define the infrastructure as code
+ 
+Use Terraform to create the resource group, storage account and website settings, so the lab can be rebuilt consistently.
+ 
